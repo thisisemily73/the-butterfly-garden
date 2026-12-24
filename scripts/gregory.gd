@@ -6,7 +6,12 @@ extends CharacterBody3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+# Let other objects find Gregory
+func _ready() -> void:
+	add_to_group("player")
 
+
+# Movement
 func _physics_process(delta: float) -> void:
 	# Fall if he's not standing on anything
 	if not is_on_floor():
