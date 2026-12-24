@@ -2,9 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://cl20ldmhopu1w" path="res://scenes/gregory.tscn" id="1_bb6uc"]
 [ext_resource type="Script" uid="uid://05ysivhxq8go" path="res://scripts/follow_camera.gd" id="1_f680m"]
+[ext_resource type="Script" uid="uid://ps6mxqafe8gm" path="res://scripts/monitor.gd" id="1_gipex"]
 [ext_resource type="Script" uid="uid://b2scxdom6ljrd" path="res://scripts/clutter_manager.gd" id="2_hflkp"]
 [ext_resource type="Script" uid="uid://ctge0higaddvx" path="res://scripts/clutter.gd" id="3_f680m"]
 [ext_resource type="Script" uid="uid://c6qmcu3olj8gr" path="res://scripts/hud.gd" id="5_q4uld"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_r3t2n"]
+size = Vector2(0.65, 0.45)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_j67cl"]
+frequency = 0.3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vgj8y"]
+noise = SubResource("FastNoiseLite_j67cl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6hie"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0.8117647, 0.8784314, 0.9098039, 1)
+emission_texture = SubResource("NoiseTexture2D_vgj8y")
 
 [sub_resource type="Environment" id="Environment_r3t2n"]
 background_mode = 1
@@ -68,6 +84,12 @@ size = Vector3(2, 2.5, 0.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2, -5.4)
 use_collision = true
 size = Vector3(0.8, 0.6, 0.4)
+script = ExtResource("1_gipex")
+
+[node name="Screen" type="MeshInstance3D" parent="Monitor" unique_id=2002313676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.21)
+mesh = SubResource("QuadMesh_r3t2n")
+surface_material_override/0 = SubResource("StandardMaterial3D_d6hie")
 
 [node name="Dome" type="CSGSphere3D" parent="." unique_id=587000178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007581711, -0.004429817, 0.0028882027)
@@ -168,3 +190,5 @@ grow_horizontal = 2
 grow_vertical = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="all_cleared" from="Clutter" to="Monitor" method="power_on"]
