@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cpmpvd4nfmhx0"]
+
+[ext_resource type="Shader" uid="uid://by415igh12anh" path="res://art/shaders/painterly_toon.gdshader" id="1_0q4xq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0q4xq"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_huelw"]
+noise = SubResource("FastNoiseLite_0q4xq")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0q4xq")
+shader_parameter/base_color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/bands = 3.0
+shader_parameter/band_softness = 0.08
+shader_parameter/brush_noise = SubResource("NoiseTexture2D_huelw")
+shader_parameter/brush_scale = 2.0
+shader_parameter/brush_strength = 0.0

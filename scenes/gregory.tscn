@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://cl20ldmhopu1w"]
 
 [ext_resource type="Script" uid="uid://di3oecb7hhm61" path="res://scripts/gregory.gd" id="1_mn3sb"]
+[ext_resource type="Shader" uid="uid://by415igh12anh" path="res://art/shaders/painterly_toon.gdshader" id="2_p07y7"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_r3t2n"]
 radius = 0.3
 height = 1.8
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0q4xq"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_huelw"]
+noise = SubResource("FastNoiseLite_0q4xq")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15220"]
+render_priority = 0
+shader = ExtResource("2_p07y7")
+shader_parameter/base_color = Color(0.49411765, 0.56078434, 0.47843137, 1)
+shader_parameter/bands = 3.0
+shader_parameter/band_softness = 0.08
+shader_parameter/brush_noise = SubResource("NoiseTexture2D_huelw")
+shader_parameter/brush_scale = 2.0
+shader_parameter/brush_strength = 0.15
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3t2n"]
 radius = 0.3
@@ -19,6 +37,7 @@ script = ExtResource("1_mn3sb")
 [node name="Body" type="MeshInstance3D" parent="." unique_id=147116527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_r3t2n")
+surface_material_override/0 = SubResource("ShaderMaterial_15220")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1527226727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
