@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://05ysivhxq8go" path="res://scripts/follow_camera.gd" id="1_f680m"]
 [ext_resource type="Script" uid="uid://b2scxdom6ljrd" path="res://scripts/clutter_manager.gd" id="2_hflkp"]
 [ext_resource type="Script" uid="uid://ctge0higaddvx" path="res://scripts/clutter.gd" id="3_f680m"]
+[ext_resource type="Script" uid="uid://c6qmcu3olj8gr" path="res://scripts/hud.gd" id="5_q4uld"]
 
 [sub_resource type="Environment" id="Environment_r3t2n"]
 background_mode = 1
@@ -152,3 +153,18 @@ mesh = SubResource("CylinderMesh_j67cl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Clutter/Pot" unique_id=418747888]
 shape = SubResource("BoxShape3D_r3t2n")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1408182073]
+script = ExtResource("5_q4uld")
+
+[node name="ThoughtLabel" type="Label" parent="HUD" unique_id=291399040]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -168.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1

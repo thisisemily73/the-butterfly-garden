@@ -15,5 +15,5 @@ func _ready() -> void:
 func _on_item_cleared() -> void:
 	_remaining -= 1
 	if _remaining == 0:
-		print("Gregory: There. That's better.")
+		get_tree().call_group("hud", "show_thought", "There. That's better.")
 		all_cleared.emit()

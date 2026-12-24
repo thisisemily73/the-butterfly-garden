@@ -29,13 +29,13 @@ func _on_input_event(_camera, event, _pos, _normal, _shape_idx) -> void:
 			var flat_distance := Vector2(player.global_position.x, player.global_position.z) \
 				.distance_to(Vector2(global_position.x, global_position.z))
 			if flat_distance > interact_range:
-				print("Gregory: I need to get closer.")
+				get_tree().call_group("hud", "show_thought", "I need to get closer.")
 				return
 		_clear()
 
 
 func _clear() -> void:
-	print("Gregory: ", thought)
+	get_tree().call_group("hud", "show_thought", thought)
 	shape.set_deferred("disabled", true)
 	mesh.material_overlay = null
 	cleared.emit()
