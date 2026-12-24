@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cl20ldmhopu1w"]
+
+[ext_resource type="Script" uid="uid://di3oecb7hhm61" path="res://scripts/gregory.gd" id="1_mn3sb"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r3t2n"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3t2n"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3t2n"]
+size = Vector3(0.15, 0.15, 0.2)
+
+[node name="Gregory" type="CharacterBody3D" unique_id=1122057124]
+script = ExtResource("1_mn3sb")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=147116527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_r3t2n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1527226727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_r3t2n")
+
+[node name="Nose" type="MeshInstance3D" parent="." unique_id=869636311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.3)
+mesh = SubResource("BoxMesh_r3t2n")

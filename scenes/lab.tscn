@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://lm5yq5cm43ld"]
+
+[ext_resource type="PackedScene" uid="uid://cl20ldmhopu1w" path="res://scenes/gregory.tscn" id="1_bb6uc"]
+
+[sub_resource type="Environment" id="Environment_r3t2n"]
+background_mode = 1
+background_color = Color(0.05490196, 0.06666667, 0.08627451, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2486412, 0.26133776, 0.33816606, 1)
+ambient_light_energy = 0.3
+
+[node name="Lab" type="Node3D" unique_id=412642210]
+
+[node name="Floor" type="CSGCylinder3D" parent="." unique_id=319488503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+radius = 6.5
+height = 0.2
+sides = 24
+
+[node name="Workbench" type="CSGBox3D" parent="." unique_id=1318288441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -1.5)
+use_collision = true
+size = Vector3(2, 1, 0.8)
+
+[node name="PlantBedLeft" type="CSGBox3D" parent="." unique_id=1652615634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.25, 1)
+use_collision = true
+size = Vector3(1, 0.5, 4)
+
+[node name="PlantBedRight" type="CSGBox3D" parent="." unique_id=654985570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.25, 1)
+use_collision = true
+size = Vector3(1, 0.5, 4)
+
+[node name="AirlockDoor" type="CSGBox3D" parent="." unique_id=1418730901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -5.8)
+use_collision = true
+size = Vector3(2, 2.5, 0.3)
+
+[node name="Monitor" type="CSGBox3D" parent="." unique_id=1461587503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2, -5.4)
+use_collision = true
+size = Vector3(0.8, 0.6, 0.4)
+
+[node name="Dome" type="CSGSphere3D" parent="." unique_id=587000178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007581711, -0.004429817, 0.0028882027)
+use_collision = true
+flip_faces = true
+radius = 6.5
+radial_segments = 24
+rings = 12
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Dome" unique_id=794258001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+operation = 2
+size = Vector3(14, 7, 14)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=654394507]
+transform = Transform3D(0.96831053, -0.10381867, 0.22714843, 0, 0.90950567, 0.4156915, -0.24974933, -0.40251845, 0.8806839, 2.628213, 5.4285107, 8.374046)
+fov = 40.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1102085734]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+light_color = Color(0.5411765, 0.60784316, 0.6901961, 1)
+light_energy = 0.6
+
+[node name="WorkbenchLamp" type="OmniLight3D" parent="." unique_id=1555875600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.2, -1.5)
+light_color = Color(0.8638478, 0.6489462, 0.4035573, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 4.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=296924940]
+environment = SubResource("Environment_r3t2n")
+
+[node name="Gregory" parent="." unique_id=1122057124 instance=ExtResource("1_bb6uc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
