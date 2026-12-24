@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dlutgb4t3on21"]
+
+[ext_resource type="Script" uid="uid://dp1osl5ue6iba" path="res://scripts/samantha_feed.gd" id="1_ipdw6"]
+
+[sub_resource type="Environment" id="Environment_r3t2n"]
+background_mode = 1
+background_color = Color(0.54901963, 0.5647059, 0.5882353, 1)
+ambient_light_color = Color(0.6039216, 0.61960787, 0.6392157, 1)
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.6039216, 0.61960787, 0.6392157, 1)
+fog_density = 0.12
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r3t2n"]
+radius = 0.28
+height = 1.7
+
+[node name="SamanthaFeed" type="Node3D" unique_id=736403580]
+script = ExtResource("1_ipdw6")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1131323057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+current = true
+fov = 50.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=922581486]
+environment = SubResource("Environment_r3t2n")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=628025106]
+transform = Transform3D(1, 0, 0, 0, 0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 0, 0)
+light_energy = 0.4
+
+[node name="Ground" type="CSGBox3D" parent="." unique_id=272144043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -15)
+size = Vector3(30, 0.2, 40)
+
+[node name="Samantha" type="Node3D" parent="." unique_id=175074037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Samantha" unique_id=1794139867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("CapsuleMesh_r3t2n")
+
+[node name="Vines" type="Node3D" parent="Samantha" unique_id=1678149612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Samantha/Vines" unique_id=1110931387]
+transform = Transform3D(0.92050487, 0.39073113, 0, -0.39073113, 0.92050487, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.05
+height = 2.4
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Samantha/Vines" unique_id=1734729111]
+transform = Transform3D(0.94551855, -0.32556814, 0, 0.32556814, 0.94551855, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.05
+height = 2.4
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Samantha/Vines" unique_id=1829624537]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.05
+height = 2.4
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Samantha/Vines" unique_id=1354643676]
+transform = Transform3D(0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.05
+height = 2.4
+
+[node name="Lunge" type="CSGSphere3D" parent="." unique_id=1991646674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -8)
+radius = 1.2

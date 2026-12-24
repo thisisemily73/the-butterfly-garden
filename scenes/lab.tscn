@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://lm5yq5cm43ld"]
 
+[ext_resource type="Script" uid="uid://dsmuiv0o6smse" path="res://scripts/airlock.gd" id="1_4kvtl"]
 [ext_resource type="PackedScene" uid="uid://cl20ldmhopu1w" path="res://scenes/gregory.tscn" id="1_bb6uc"]
 [ext_resource type="Script" uid="uid://05ysivhxq8go" path="res://scripts/follow_camera.gd" id="1_f680m"]
 [ext_resource type="Script" uid="uid://ps6mxqafe8gm" path="res://scripts/monitor.gd" id="1_gipex"]
 [ext_resource type="Script" uid="uid://b2scxdom6ljrd" path="res://scripts/clutter_manager.gd" id="2_hflkp"]
 [ext_resource type="Script" uid="uid://ctge0higaddvx" path="res://scripts/clutter.gd" id="3_f680m"]
 [ext_resource type="Script" uid="uid://c6qmcu3olj8gr" path="res://scripts/hud.gd" id="5_q4uld"]
+[ext_resource type="PackedScene" uid="uid://dlutgb4t3on21" path="res://scenes/samantha_feed.tscn" id="8_f1r8i"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_r3t2n"]
 size = Vector2(0.65, 0.45)
@@ -88,13 +90,17 @@ size = Vector3(1, 0.5, 4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -5.8)
 use_collision = true
 size = Vector3(2, 2.5, 0.3)
+script = ExtResource("1_4kvtl")
 
-[node name="Monitor" type="CSGBox3D" parent="." unique_id=1461587503 node_paths=PackedStringArray("shot")]
+[node name="Monitor" type="CSGBox3D" parent="." unique_id=1461587503 node_paths=PackedStringArray("shot", "feed_viewport", "feed", "airlock")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2, -5.4)
 use_collision = true
 size = Vector3(0.8, 0.6, 0.4)
 script = ExtResource("1_gipex")
 shot = NodePath("../MonitorShot")
+feed_viewport = NodePath("../FeedViewport")
+feed = NodePath("../FeedViewport/SamanthaFeed")
+airlock = NodePath("../AirlockDoor")
 
 [node name="Screen" type="MeshInstance3D" parent="Monitor" unique_id=2002313676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.21)
@@ -206,5 +212,12 @@ vertical_alignment = 1
 [node name="MonitorShot" type="Camera3D" parent="." unique_id=119788148]
 transform = Transform3D(0.99965733, 0.0034167874, -0.025953082, 0, 0.9914449, 0.13052617, 0.02617703, -0.13048144, 0.99110514, 1.5975283, 2.2824342, 0.78559875)
 fov = 35.0
+
+[node name="FeedViewport" type="SubViewport" parent="." unique_id=1262011161]
+own_world_3d = true
+size = Vector2i(192, 128)
+render_target_update_mode = 4
+
+[node name="SamanthaFeed" parent="FeedViewport" unique_id=736403580 instance=ExtResource("8_f1r8i")]
 
 [connection signal="all_cleared" from="Clutter" to="Monitor" method="power_on"]
