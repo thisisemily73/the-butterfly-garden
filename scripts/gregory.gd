@@ -3,6 +3,7 @@ extends CharacterBody3D
 @export var walk_speed := 2.5      # slow, quiet walk to fit the mood
 @export var acceleration := 12.0   # how quickly he starts and stops
 @export var turn_speed := 10.0     # how quickly he turns to face his direction
+var can_move := true               # boolean movement enabling
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -19,6 +20,9 @@ func _physics_process(delta: float) -> void:
 
 	# Read WASD as a 2D direction
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+	if not can_move:
+		input_dir = Vector2.ZERO
 
 	# Make "up" on the keyboard mean "away from the camera"
 	var direction := Vector3.ZERO
